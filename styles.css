@@ -212,6 +212,7 @@ html.is-preloading{overflow:hidden}
 .head2__title--tight{font-size:clamp(2rem,3.3vw,3.05rem);line-height:1.08;white-space:nowrap}
 .head2__aside{justify-self:end;max-width:54ch;padding-top:.7rem;display:flex;flex-direction:column;gap:1.4rem}
 .head2__lead{font-family:var(--ff-serif);color:var(--muted);font-size:clamp(.95rem,1.15vw,1.05rem);line-height:1.6}
+.head2__cta{align-self:flex-start;margin-top:clamp(.4rem,.8vw,.7rem)}
 .head2__cta{align-self:start;margin-top:.4rem}
 .drag-hint{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--taupe);display:inline-flex;align-items:center;gap:.5rem}
 .drag-hint em{font-style:normal;font-size:1rem}
@@ -237,11 +238,6 @@ html.is-preloading{overflow:hidden}
 
 /* ---------------- Works reel (premium horizontal scroll) ---------------- */
 .wreel-wrap{position:relative}
-.wreel__hint{position:absolute;left:0;top:0;z-index:6;display:flex;align-items:center;gap:.5rem;padding:.6rem 1.05rem;border-radius:999px;background:rgba(20,47,23,.82);color:var(--ivory);font-family:var(--ff-sans);font-size:.78rem;font-weight:500;letter-spacing:.08em;white-space:nowrap;-webkit-backdrop-filter:blur(8px) saturate(140%);backdrop-filter:blur(8px) saturate(140%);border:1px solid rgba(255,255,245,.2);box-shadow:0 12px 34px -14px rgba(0,0,0,.5);pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .3s var(--ease),transform .3s var(--ease)}
-.wreel__hint svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.wreel-wrap.is-hint .wreel__hint{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.wreel-wrap.is-grab .wreel__hint{transform:translate(-50%,-50%) scale(1.06)}
-@media (hover:none){.wreel__hint{display:none}}
 .wreel{overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab;padding-block:.5rem;touch-action:pan-x;user-select:none;-webkit-user-select:none}
 .wreel::-webkit-scrollbar{display:none}
 .wreel.is-grabbing{cursor:grabbing}
@@ -564,6 +560,8 @@ body.is-locked{overflow:hidden}
   .svc__media{display:none}
   .head2{grid-template-columns:1fr;gap:1.3rem}
   .head2__aside{justify-self:start;max-width:60ch;padding-top:0}
+  .head2__cta{align-self:stretch;margin-top:.6rem}
+  .head2__cta .btn{width:100%}
   .adv{grid-template-columns:repeat(2,1fr)}
   .brands__marquee{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-mask-image:none;mask-image:none}
   .brands__marquee::-webkit-scrollbar{display:none}
@@ -645,7 +643,6 @@ body.is-locked{overflow:hidden}
 .wreel__progress{position:relative;height:4px;border-radius:999px;background:rgba(140,125,91,.22);cursor:pointer}
 .wreel__progress-thumb{position:absolute;left:0;top:0;height:100%;width:30%;border-radius:999px;background:var(--green);cursor:grab}
 .wreel__progress-thumb:active{cursor:grabbing}
-.wreel__cta{margin-top:clamp(1.3rem,2.4vw,1.9rem)}
 
 /* realizacje — card is clickable (opens lightbox) with delicate hover hint */
 .wcard{cursor:pointer}
@@ -700,7 +697,6 @@ body.is-locked{overflow:hidden}
 
   /* --- Task 3: realizacje progress + cta --- */
   .wreel-foot{margin-top:1.3rem}
-  .wreel__cta .btn{width:100%}
 
   /* --- Task 4: liczby compact 2-col grid --- */
   .metrics{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}

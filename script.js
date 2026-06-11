@@ -222,37 +222,25 @@
   function initHscroll() {
     $$(".dragx").forEach(function (el) {
       var down = false, moved = false, startX = 0, startScroll = 0;
-      var wrap = el.closest(".wreel-wrap");
-      var hint = wrap ? $(".wreel__hint", wrap) : null;
-      function placeHint(x, y) {
-        if (!hint || !wrap) return;
-        var r = wrap.getBoundingClientRect();
-        hint.style.left = (x - r.left) + "px";
-        hint.style.top = (y - r.top) + "px";
-      }
       // stop the browser from native-dragging the card images (which hijacks the gesture)
       $$("img", el).forEach(function (img) { img.draggable = false; });
       el.addEventListener("dragstart", function (e) { e.preventDefault(); });
       el.addEventListener("pointerdown", function (e) {
         if (e.button != null && e.button !== 0) return; // primary button / touch / pen only
-        down = true; moved = false; el.classList.add("is-grabbing"); if (wrap) wrap.classList.add("is-grab");
+        down = true; moved = false; el.classList.add("is-grabbing");
         startX = e.clientX; startScroll = el.scrollLeft;
         try { el.setPointerCapture(e.pointerId); } catch (err) {}
       });
       el.addEventListener("pointermove", function (e) {
-        if (e.pointerType === "mouse") placeHint(e.clientX, e.clientY);
         if (!down) return;
         var dx = e.clientX - startX;
         if (Math.abs(dx) > 6) moved = true;
         el.scrollLeft = startScroll - dx;
       });
-      function end() { down = false; el.classList.remove("is-grabbing"); if (wrap) wrap.classList.remove("is-grab"); }
+      function end() { down = false; el.classList.remove("is-grabbing"); }
       el.addEventListener("pointerup", end);
       el.addEventListener("pointercancel", end);
       el.addEventListener("lostpointercapture", end);
-      // drag hint visibility (mouse only)
-      el.addEventListener("pointerenter", function (e) { if (wrap && e.pointerType === "mouse") { placeHint(e.clientX, e.clientY); wrap.classList.add("is-hint"); } });
-      el.addEventListener("pointerleave", function () { if (wrap) { wrap.classList.remove("is-hint"); wrap.classList.remove("is-grab"); } });
       // trackpad: only a horizontal gesture scrolls the carousel; vertical wheel must scroll the page
       el.addEventListener("wheel", function (e) {
         if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; // vertical-dominant -> let the page scroll
