@@ -219,25 +219,43 @@
   function initBrandsMarquee() { initAutoMarquee($(".brands__marquee"), ".bcard", 0.4); }
 
   /* ---------------- Horizontal scroll drag ---------------- */
+  var openReelLightbox = null; // wired up by initLightbox(); called on a clean card tap
+  var DRAG_THRESHOLD = 7; // px before a press counts as a drag (not a tap)
   function initHscroll() {
     $$(".dragx").forEach(function (el) {
-      var down = false, moved = false, startX = 0, startScroll = 0;
+      var down = false, moved = false, captured = false, startX = 0, startY = 0, startScroll = 0;
       // stop the browser from native-dragging the card images (which hijacks the gesture)
       $$("img", el).forEach(function (img) { img.draggable = false; });
       el.addEventListener("dragstart", function (e) { e.preventDefault(); });
       el.addEventListener("pointerdown", function (e) {
         if (e.button != null && e.button !== 0) return; // primary button / touch / pen only
-        down = true; moved = false; el.classList.add("is-grabbing");
-        startX = e.clientX; startScroll = el.scrollLeft;
-        try { el.setPointerCapture(e.pointerId); } catch (err) {}
+        down = true; moved = false; captured = false; el.classList.add("is-grabbing");
+        startX = e.clientX; startY = e.clientY; startScroll = el.scrollLeft;
+        // NOTE: do NOT capture the pointer here — capturing on pointerdown
+        // redirects the follow-up `click` to .wreel and breaks tap-to-open on the cards.
       });
       el.addEventListener("pointermove", function (e) {
         if (!down) return;
         var dx = e.clientX - startX;
-        if (Math.abs(dx) > 6) moved = true;
-        el.scrollLeft = startScroll - dx;
+        if (!moved && Math.abs(dx) > DRAG_THRESHOLD) {
+          moved = true;
+          // only now claim the pointer, so the drag keeps tracking off-element
+          try { el.setPointerCapture(e.pointerId); captured = true; } catch (err) {}
+        }
+        if (moved) el.scrollLeft = startScroll - dx;
       });
-      function end() { down = false; el.classList.remove("is-grabbing"); }
+      function end(e) {
+        if (down && !moved && e && e.type === "pointerup") {
+          // a clean tap (no drag) -> open the lightbox for the tapped card
+          var card = e.target && e.target.closest ? e.target.closest(".wcard") : null;
+          if (card && typeof openReelLightbox === "function") {
+            var cards = $$(".wcard", el);
+            var i = cards.indexOf(card);
+            if (i > -1) openReelLightbox(i);
+          }
+        }
+        down = false; captured = false; el.classList.remove("is-grabbing");
+      }
       el.addEventListener("pointerup", end);
       el.addEventListener("pointercancel", end);
       el.addEventListener("lostpointercapture", end);
@@ -251,7 +269,7 @@
         el.scrollLeft += e.deltaX;
         e.preventDefault();
       }, { passive: false });
-      // prevent click navigation right after a drag
+      // swallow the native click that follows a drag so nothing navigates accidentally
       el.addEventListener("click", function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
     });
   }
@@ -325,8 +343,15 @@
       lb.classList.remove("is-open"); lb.setAttribute("aria-hidden", "true"); lockScroll(false);
     }
     function go(dir) { idx = (idx + dir + data.length) % data.length; render(); }
-    // tap (not drag) opens lightbox — drags are stopped by the carousel's capture handler
-    cards.forEach(function (c, i) { c.addEventListener("click", function () { open(i); }); });
+    // expose the opener so the carousel can fire it on a clean tap (pointer-capture
+    // would otherwise steal the native click off the cards). Keep a direct click
+    // listener too as a fallback for non-pointer / keyboard activation.
+    openReelLightbox = open;
+    cards.forEach(function (c, i) {
+      c.addEventListener("click", function (e) {
+        if (e.detail === 0) { open(i); } // keyboard/synthetic activation (no pointer)
+      });
+    });
     $$("[data-close-lightbox]", lb).forEach(function (el) { el.addEventListener("click", close); });
     var prev = $("#lightboxPrev"), next = $("#lightboxNext");
     if (prev) prev.addEventListener("click", function (e) { e.stopPropagation(); go(-1); });
