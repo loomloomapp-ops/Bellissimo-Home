@@ -1,0 +1,16 @@
+# OS junk
+.DS_Store
+**/.DS_Store
+
+# Brand source material — too large for GitHub / not part of the live site
+assets/brandbook Homebellissimo.pdf
+*.pdf
+
+# Reference webflow templates (design source only, not deployed)
+assets/Madera Template Webflow/
+assets/Decorist Furniture Webflow/
+assets/Archiesta Webflow Website Copier/
+assets/Materials_Bellissimo_Home/
+
+# Source photo library (the live site uses assets/gallery/ only)
+assets/галерея*
