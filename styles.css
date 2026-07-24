@@ -419,6 +419,21 @@ a.showroom__v:hover{color:var(--green)}
 .showroom__map{border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);min-height:420px}
 .showroom__map iframe{width:100%;height:100%;min-height:460px;border:0;display:block;filter:saturate(.85)}
 
+/* ---- Showroom — green (deep-forest treatment with brand sun) ---- */
+.showroom-section{position:relative;background:var(--green);color:var(--ivory);overflow:hidden}
+.showroom-section .container-fluid{position:relative;z-index:2}
+.showroom__symbol{position:absolute;bottom:-110px;right:-90px;width:clamp(260px,28vw,460px);height:auto;opacity:.06;pointer-events:none;z-index:1}
+.showroom-section .showroom__title{color:var(--ivory)}
+.showroom-section .showroom__text{color:rgba(255,255,245,.72)}
+.showroom-section .showroom__k{color:rgba(255,255,245,.5)}
+.showroom-section .showroom__v{color:var(--ivory)}
+.showroom-section a.showroom__v:hover{color:var(--sage)}
+.showroom-section .showroom__ico{border-color:rgba(255,255,245,.24);background:rgba(255,255,245,.06);color:var(--ivory)}
+.showroom-section .showroom__info li:hover .showroom__ico{background:var(--ivory);color:var(--green);border-color:var(--ivory)}
+.showroom__sun{width:22px;height:22px}
+.showroom-section .showroom__map{box-shadow:0 34px 64px -32px rgba(0,0,0,.55);border:1px solid rgba(255,255,245,.14)}
+.showroom-section .showroom__map iframe{filter:saturate(.82) brightness(.98)}
+
 /* ---------------- Contact ---------------- */
 .band--contact{text-align:left}
 .contact{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(2.5rem,5vw,5rem);align-items:center;position:relative;z-index:2}
